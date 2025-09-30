@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kartu Ucapan untuk Ibu Wali Kelas</title>
+    
+    <!-- Impor Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Reset dan Pengaturan Dasar */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #fde_edc; /* Warna krem lembut */
+            /* Pola bunga tipis sebagai background (SVG Data URI) */
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e9d8e5' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            perspective: 1000px;
+            color: #4a4a4a;
+        }
+
+        /* Container utama untuk kartu */
+        .card-container {
+            width: 90vw;
+            max-width: 450px;
+            height: 650px;
+            position: relative;
+        }
+        
+        /* Wrapper untuk animasi flip 3D */
+        .card {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            transition: transform 1s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        /* Saat kartu dibuka, tambahkan class 'open' */
+        .card.open {
+            transform: rotateY(180deg);
+        }
+
+        /* Styling untuk kedua sisi kartu (depan & belakang) */
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* Sisi Depan (Sampul) */
+        .card-front {
+            background: linear-gradient(135deg, #f3e7e9, #e3eeff);
+            z-index: 2;
+        }
+
+        .card-front h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #583c5a;
+            margin-bottom: 20px;
+        }
+        
+        .open-button {
+            padding: 12px 25px;
+            background-color: #7b5e7b;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+
+        .open-button:hover {
+            background-color: #583c5a;
+            transform: scale(1.05);
+        }
+
+        /* Sisi Belakang (Isi Kartu) */
+        .card-back {
+            background-color: #ffffff;
+            transform: rotateY(180deg);
+            padding: 40px;
+            overflow-y: auto;
+            position: relative; /* Untuk posisi absolut dekorasi */
+        }
+        
+        /* Dekorasi Bunga Watercolor */
+        .flower {
+            position: absolute;
+            width: 120px;
+            height: auto;
+            opacity: 0.8;
+            pointer-events: none; /* Agar tidak mengganggu seleksi teks */
+        }
+        
+        .flower-top-left {
+            top: -10px;
+            left: -20px;
+            transform: rotate(-30deg);
+        }
+        
+        .flower-bottom-right {
+            bottom: -15px;
+            right: -25px;
+            transform: rotate(150deg);
+        }
+
+        .card-content h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #d18a9f;
+            margin-bottom: 25px;
+        }
+
+        .card-content p {
+            font-size: 1rem;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 25px;
+        }
+
+        .card-content .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #583c5a;
+            margin-bottom: 10px;
+        }
+
+        .card-content .from {
+            font-size: 0.9rem;
+            font-style: italic;
+            color: #666;
+        }
+        
+        /* Penyesuaian untuk layar mobile */
+        @media (max-width: 480px) {
+            .card-container {
+                height: 80vh; /* Sesuaikan tinggi agar pas di layar kecil */
+                max-width: 350px;
+            }
+            .card-front h1 {
+                font-size: 2rem;
+            }
+            .card-back {
+                padding: 25px;
+            }
+            .card-content h2 {
+                font-size: 1.8rem;
+            }
+            .card-content p {
+                font-size: 0.9rem;
+                line-height: 1.7;
+            }
+            .card-content .signature {
+                font-size: 1.5rem;
+            }
+            .flower {
+                width: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="card" id="card">
+            <!-- Sisi Depan Kartu (Sampul) -->
+            <div class="card-face card-front">
+                <h1>
+                    <!-- GANTI DI SINI: Nama Ibu Wali Kelas -->
+                    Untuk Ibu Yanti Damayanti, S.Pd
+                </h1>
+                <p style="margin-bottom: 30px; color: #583c5a;">yang terhormat</p>
+                <button class="open-button" id="openButton">Klik untuk Buka</button>
+            </div>
+
+            <!-- Sisi Belakang Kartu (Isi Pesan) -->
+            <div class="card-face card-back">
+                <!-- Dekorasi Bunga -->
+                <img src="https://i.ibb.co/L5TCSb0/watercolor-flower-1.png" alt="Watercolor Flower" class="flower flower-top-left">
+                <img src="https://i.ibb.co/L5TCSb0/watercolor-flower-1.png" alt="Watercolor Flower" class="flower flower-bottom-right">
+
+                <div class="card-content">
+                    <h2>
+                        <!-- GANTI DI SINI: Nama Panggilan Ibu Wali Kelas -->
+                        Ibu Wali Kelas tercinta,
+                    </h2>
+                    <p>
+                        Terima Kasih yang sebesar-besarnya kepada Ibu Wali Kelas tercinta, <strong>Yanti Damayanti, S.Pd</strong>. Selama ini Ibu sudah dengan sabar membimbing, mendampingi, dan memahami kami meskipun sikap kami sering merepotkan. Ibu selalu memberi yang terbaik untuk kami tanpa lelah, mengarahkan agar kami menjadi pribadi yang lebih baik, serta mengajarkan arti tanggung jawab dan kebersamaan. Bagi kami, Ibu bukan hanya wali kelas, tapi juga seperti orang tua kedua yang selalu peduli dan menyayangi. Semoga kebaikan dan ketulusan ibu dibalas dengan keberkahan dan kebahagiaan yang melimpah.
+                    </p>
+                    <p class="signature">
+                        Dengan tulus,
+                    </p>
+                    <p class="from">
+                        <!-- GANTI DI SINI: Nama pengirim/kelas -->
+                        Ryanti, Nopita, Marsa, Lingga, & Nazmi
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Player (disembunyikan) -->
+    <!-- GANTI DI SINI: Ganti src dengan link langsung ke file musik .mp3 Anda -->
+    <audio id="background-music" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-memories.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const card = document.getElementById('card');
+            const openButton = document.getElementById('openButton');
+            const audio = document.getElementById('background-music');
+
+            openButton.addEventListener('click', function() {
+                // Tambahkan class 'open' untuk memicu animasi flip
+                card.classList.add('open');
+                
+                // Putar musik setelah kartu dibuka
+                // Menggunakan promise untuk menangani error jika browser memblokir autoplay
+                audio.play().catch(error => {
+                    console.log("Autoplay dicegah oleh browser. Interaksi pengguna diperlukan.", error);
+                    // Anda bisa menampilkan pesan kepada pengguna jika musik gagal diputar
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
